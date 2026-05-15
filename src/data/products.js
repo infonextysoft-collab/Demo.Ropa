@@ -1,0 +1,178 @@
+export const products = [
+  {
+    id: 1,
+    nombre: "Polo Oversize Negro",
+    categoria: "polos",
+    categoriaNombre: "Polos",
+    marca: "Urban Wear",
+    precio: 49,
+    precioAnterior: 65,
+    estado: "Disponible",
+    oferta: true,
+    destacado: true,
+    imagen:
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Polo oversize de algodón, cómodo y moderno para outfits casuales.",
+    caracteristicas: [
+      "Corte oversize",
+      "Tela de algodón",
+      "Color negro",
+      "Ideal para uso diario",
+    ],
+  },
+  {
+    id: 2,
+    nombre: "Jean Azul Clásico",
+    categoria: "jeans",
+    categoriaNombre: "Jeans",
+    marca: "Denim Club",
+    precio: 89,
+    precioAnterior: null,
+    estado: "Disponible",
+    oferta: false,
+    destacado: true,
+    imagen:
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Jean azul de corte moderno, ideal para combinar con polos, camisas o casacas.",
+    caracteristicas: [
+      "Denim resistente",
+      "Color azul",
+      "Corte moderno",
+      "Disponible en varias tallas",
+    ],
+  },
+  {
+    id: 3,
+    nombre: "Casaca Denim Celeste",
+    categoria: "casacas",
+    categoriaNombre: "Casacas",
+    marca: "Street Denim",
+    precio: 129,
+    precioAnterior: 159,
+    estado: "Disponible",
+    oferta: true,
+    destacado: true,
+    imagen:
+      "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Casaca denim ligera y combinable para un estilo urbano y casual.",
+    caracteristicas: [
+      "Tela denim",
+      "Color celeste",
+      "Diseño urbano",
+      "Ideal para media estación",
+    ],
+  },
+  {
+    id: 4,
+    nombre: "Zapatillas Urban Blancas",
+    categoria: "zapatillas",
+    categoriaNombre: "Zapatillas",
+    marca: "Urban Walk",
+    precio: 149,
+    precioAnterior: null,
+    estado: "Bajo pedido",
+    oferta: false,
+    destacado: false,
+    imagen:
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Zapatillas blancas de estilo urbano, perfectas para outfits casuales.",
+    caracteristicas: [
+      "Color blanco",
+      "Estilo urbano",
+      "Suela cómoda",
+      "Disponible bajo pedido",
+    ],
+  },
+  {
+    id: 5,
+    nombre: "Gorra Negra Casual",
+    categoria: "accesorios",
+    categoriaNombre: "Accesorios",
+    marca: "Basic Wear",
+    precio: 35,
+    precioAnterior: 49,
+    estado: "Disponible",
+    oferta: true,
+    destacado: false,
+    imagen:
+      "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Gorra negra ajustable para complementar looks urbanos y casuales.",
+    caracteristicas: [
+      "Color negro",
+      "Talla ajustable",
+      "Diseño casual",
+      "Fácil de combinar",
+    ],
+  },
+  {
+    id: 6,
+    nombre: "Camisa Blanca Casual",
+    categoria: "camisas",
+    categoriaNombre: "Camisas",
+    marca: "Classic Fit",
+    precio: 69,
+    precioAnterior: null,
+    estado: "Disponible",
+    oferta: false,
+    destacado: true,
+    imagen:
+      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Camisa blanca versátil para outfits casuales, semi formales o de salida.",
+    caracteristicas: [
+      "Color blanco",
+      "Tela ligera",
+      "Diseño casual",
+      "Fácil de combinar",
+    ],
+  },
+  {
+    id: 7,
+    nombre: "Jean Negro Slim",
+    categoria: "jeans",
+    categoriaNombre: "Jeans",
+    marca: "Denim Club",
+    precio: 95,
+    precioAnterior: 115,
+    estado: "Disponible",
+    oferta: true,
+    destacado: true,
+    imagen:
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Jean negro de corte slim, ideal para looks urbanos, casuales y modernos.",
+    caracteristicas: [
+      "Color negro",
+      "Corte slim",
+      "Tela resistente",
+      "Disponible en varias tallas",
+    ],
+  },
+  {
+    id: 8,
+    nombre: "Polera Beige Oversize",
+    categoria: "casacas",
+    categoriaNombre: "Casacas",
+    marca: "Urban Wear",
+    precio: 119,
+    precioAnterior: 139,
+    estado: "Disponible",
+    oferta: true,
+    destacado: false,
+    imagen:
+      "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Polera oversize cómoda y moderna para un estilo relajado y urbano.",
+    caracteristicas: [
+      "Color beige",
+      "Corte oversize",
+      "Tela suave",
+      "Ideal para clima fresco",
+    ],
+  },
+];
