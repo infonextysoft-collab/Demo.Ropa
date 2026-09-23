@@ -1,0 +1,49 @@
+.favs {
+  display: grid;
+  gap: 32px;
+  padding-block: 24px var(--section-y);
+}
+
+.favs__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.favs__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.favs__summary p {
+  color: var(--c-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.favs__empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 64px 24px;
+  border: 1px dashed var(--c-line);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.favs__empty > svg {
+  width: 40px;
+  height: 40px;
+  color: var(--c-ink-2);
+}
+
+.favs__empty .btn {
+  margin-top: 12px;
+}
+
+.favs__suggest {
+  margin-top: 48px;
+}

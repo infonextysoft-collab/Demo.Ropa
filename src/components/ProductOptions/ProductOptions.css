@@ -1,0 +1,124 @@
+.options {
+  display: grid;
+  gap: 24px;
+}
+
+.options__group {
+  display: grid;
+  gap: 10px;
+}
+
+.options__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.options__label {
+  font-size: 0.875rem;
+  color: var(--c-ink-2);
+}
+
+.options__label strong {
+  color: var(--c-ink);
+  font-weight: 650;
+}
+
+.options__guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.options__guide svg {
+  width: 16px;
+  height: 16px;
+}
+
+.options__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: -6px;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.swatch span {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--swatch);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+    0 0 0 3px var(--c-bg),
+    0 0 0 4px transparent;
+  transition: box-shadow 0.25s var(--ease);
+}
+
+.swatch:hover span {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+    0 0 0 3px var(--c-bg),
+    0 0 0 4px var(--c-line);
+}
+
+.swatch--active span,
+.swatch--active:hover span {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+    0 0 0 3px var(--c-bg),
+    0 0 0 4px var(--c-ink);
+}
+
+.options__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size {
+  min-width: 56px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.size:hover:not(:disabled) {
+  border-color: var(--c-ink);
+}
+
+.size--active {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.size--out {
+  color: var(--c-ink-2);
+  text-decoration: line-through;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.options__note {
+  font-size: 0.8125rem;
+  color: var(--c-ink-2);
+}

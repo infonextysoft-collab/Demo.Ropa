@@ -1,0 +1,131 @@
+.about__hero {
+  display: grid;
+  gap: 32px;
+  padding-block: 24px clamp(40px, 6vw, 72px);
+}
+
+.about__title {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 6.2vw, 6rem);
+}
+
+.about__intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 64px;
+}
+
+.about__collage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, clamp(160px, 22vw, 320px));
+  gap: 16px;
+}
+
+.about__collage .media {
+  border-radius: var(--radius-lg);
+}
+
+.about__collage .media:first-child {
+  grid-row: span 2;
+}
+
+.about__values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--c-line);
+}
+
+.about__value {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.about__process {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 40px 64px;
+}
+
+.about__process-intro {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.about__process .eyebrow {
+  color: color-mix(in srgb, var(--c-bg) 65%, transparent);
+}
+
+.about__step {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 8px 24px;
+  padding-block: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--c-bg) 18%, transparent);
+}
+
+.about__step dt {
+  font-weight: 650;
+}
+
+.about__step dd {
+  color: color-mix(in srgb, var(--c-bg) 72%, transparent);
+}
+
+.about__visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.about__visit .media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+
+.about__visit-text {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.about__visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .about__intro,
+  .about__process,
+  .about__visit {
+    grid-template-columns: 1fr;
+  }
+
+  .about__values {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__collage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px 160px;
+  }
+
+  .about__collage .media:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .about__step {
+    grid-template-columns: 1fr;
+  }
+}

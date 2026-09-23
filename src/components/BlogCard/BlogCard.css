@@ -1,0 +1,144 @@
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 24px;
+}
+
+@media (max-width: 900px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bcard {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.bcard__media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+}
+
+.bcard__media img {
+  transition: transform 1.2s var(--ease-out);
+}
+
+.bcard:hover .bcard__media img {
+  transform: scale(1.04);
+}
+
+.bcard__body {
+  display: grid;
+  gap: 10px;
+}
+
+.bcard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--c-ink-2);
+}
+
+.bcard__cat {
+  color: var(--c-accent);
+  font-weight: 650;
+}
+
+:root[data-brand="volt"] .bcard__cat {
+  color: var(--c-ink);
+}
+
+.bcard__title {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Todo el artículo es clicable a través del enlace del título */
+.bcard__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bcard__title a:focus-visible {
+  outline: none;
+}
+
+.bcard:has(.bcard__title a:focus-visible) {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 6px;
+}
+
+.bcard:hover .bcard__title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.bcard__excerpt {
+  color: var(--c-ink-2);
+  font-size: 0.9375rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bcard__read {
+  font-size: 0.8125rem;
+  color: var(--c-ink-2);
+}
+
+/* Destacado */
+.bcard--featured {
+  gap: 24px;
+}
+
+.bcard--featured .bcard__media {
+  aspect-ratio: 3 / 2;
+}
+
+.bcard--featured .bcard__title {
+  font-family: var(--f-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  text-transform: var(--display-case);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+/* Fila compacta */
+.bcard--row {
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.bcard--row .bcard__media {
+  aspect-ratio: 1;
+}
+
+.bcard--row .bcard__title {
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 480px) {
+  .bcard--row {
+    grid-template-columns: 104px 1fr;
+    gap: 16px;
+  }
+}

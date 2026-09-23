@@ -1,0 +1,133 @@
+.search {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  transform: translateY(-104%);
+  visibility: hidden;
+  transition: transform 0.5s var(--ease-out), visibility 0s linear 0.5s;
+}
+
+.search--open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.search__form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.search__form > svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  border: none;
+  background: transparent;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 500;
+}
+
+.search__input:focus {
+  outline: none;
+}
+
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search__body {
+  padding-block: 28px 40px;
+}
+
+.search__suggest {
+  display: grid;
+  gap: 14px;
+}
+
+.search__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search__chips--cats {
+  margin-bottom: 24px;
+}
+
+.search__chips svg {
+  width: 14px;
+  height: 14px;
+}
+
+.search__count {
+  margin-bottom: 12px;
+}
+
+.search__results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 24px;
+}
+
+.search__result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  margin-inline: -8px;
+  border-radius: var(--radius);
+  transition: background-color 0.2s var(--ease);
+}
+
+.search__result:hover {
+  background: var(--c-surface-2);
+}
+
+.search__thumb {
+  width: 60px;
+  aspect-ratio: 3 / 4;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+}
+
+.search__result strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.search__result span {
+  font-size: 0.8125rem;
+  color: var(--c-ink-2);
+}
+
+.search__all {
+  margin-top: 24px;
+}
+
+.search__empty {
+  color: var(--c-ink-2);
+}
+
+@media (max-width: 900px) {
+  .search__results {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,27 @@
+.notfound {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  min-height: 64vh;
+  padding-block: var(--section-y);
+  text-align: center;
+}
+
+.notfound__code {
+  font-size: clamp(6rem, 22vw, 15rem);
+  line-height: 0.8;
+  color: var(--c-accent);
+}
+
+.notfound .lead {
+  margin-inline: auto;
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}

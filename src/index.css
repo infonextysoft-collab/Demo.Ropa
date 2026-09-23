@@ -1,112 +1,630 @@
-/* Reset básico */
-* {
+/* ==========================================================================
+   Tokens de marca (valores por defecto = preset KAMAQ; ver src/config/brand.js)
+   ========================================================================== */
+:root {
+  --c-bg: #f2f2ee;
+  --c-surface: #ffffff;
+  --c-surface-2: #e6e6df;
+  --c-ink: #151614;
+  --c-ink-2: #5b5d56;
+  --c-line: #d4d4cc;
+  --c-accent: #b3441a;
+  --c-accent-ink: #ffffff;
+  --c-on-image: #f7f7f2;
+  --c-whatsapp: #1a8d4a;
+  --c-whatsapp-hover: #157a3f;
+
+  --f-display: "Archivo", system-ui, sans-serif;
+  --f-body: "Archivo", system-ui, sans-serif;
+  --display-weight: 800;
+  --display-stretch: 125%;
+  --display-case: uppercase;
+  --display-tracking: -0.01em;
+  --display-leading: 0.92;
+
+  --radius: 2px;
+  --radius-lg: 4px;
+  --radius-btn: 2px;
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --maxw: 1320px;
+  --header-h: 72px;
+  --section-y: clamp(64px, 9vw, 128px);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+:root[data-brand="volt"] {
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Scroll suave para navegación interna */
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Estilo base del proyecto */
 body {
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
-  background: #f7f8fb;
-  color: #1f2937;
-  line-height: 1.5;
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
 }
 
-/* Evita espacios raros en imágenes */
+body.is-locked {
+  overflow: hidden;
+}
+
 img {
   max-width: 100%;
   display: block;
 }
 
-/* Enlaces sin subrayado por defecto */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* Botones heredan la fuente */
 button,
 input,
 select,
 textarea {
-  font-family: inherit;
+  font: inherit;
+  color: inherit;
 }
 
-/* Inputs y selects más limpios */
-input,
-select,
-textarea {
-  outline: none;
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
-/* Listas sin estilos por defecto */
 ul,
 ol {
   list-style: none;
 }
 
-/* Para que el root ocupe toda la pantalla */
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
 #root {
   min-height: 100vh;
 }
 
-/* Selección de texto */
-::selection {
-  background: #bbf7d0;
-  color: #14532d;
-}
-
-/* Scrollbar moderno */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* Clases reutilizables */
+/* ==========================================================================
+   Layout
+   ========================================================================== */
 .container {
-  width: min(1180px, 92%);
-  margin: 0 auto;
+  width: 100%;
+  max-width: calc(var(--maxw) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.text-muted {
-  color: #6b7280;
+.section {
+  padding-block: var(--section-y);
 }
 
-.text-center {
+.section--tight {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+.section--surface {
+  background: var(--c-surface);
+}
+
+.section--ink {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+/* ==========================================================================
+   Tipografía
+   ========================================================================== */
+.display,
+.h1,
+.h2 {
+  font-family: var(--f-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  text-transform: var(--display-case);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+  text-wrap: balance;
+}
+
+.display {
+  font-size: clamp(2.75rem, 7.4vw, 7rem);
+}
+
+.h1 {
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+}
+
+.h2 {
+  font-size: clamp(1.875rem, 3.8vw, 3.5rem);
+}
+
+:root[data-brand="lumen"] .display,
+:root[data-brand="lumen"] .h1,
+:root[data-brand="lumen"] .h2 {
+  font-size-adjust: 0.5;
+}
+
+.h3 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-ink-2);
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--c-ink-2);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--c-ink-2);
+}
+
+.link-underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  padding-block: 4px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.35s var(--ease), gap 0.35s var(--ease);
+}
+
+.link-underline:hover {
+  gap: 12px;
+}
+
+.link-underline svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: var(--radius-btn);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn--primary {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.btn--primary:hover {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+.btn--accent {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+.btn--accent:hover {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.btn--outline {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.btn--outline:hover {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.btn--light {
+  background: var(--c-on-image);
+  color: #151614;
+}
+
+.btn--light:hover {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+.btn--ghost-light {
+  border-color: rgba(247, 247, 242, 0.7);
+  color: var(--c-on-image);
+}
+
+.btn--ghost-light:hover {
+  background: var(--c-on-image);
+  color: #151614;
+}
+
+.btn--whatsapp {
+  background: var(--c-whatsapp);
+  color: #ffffff;
+}
+
+.btn--whatsapp:hover {
+  background: var(--c-whatsapp-hover);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--c-ink);
+  transition: background-color 0.2s var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--c-surface-2);
+}
+
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ==========================================================================
+   Chips y formularios
+   ========================================================================== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--c-ink);
+}
+
+.chip--active {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.chip small {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.field {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  transition: border-color 0.2s var(--ease);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--c-ink);
+}
+
+select.field {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='1.6'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+/* ==========================================================================
+   Encabezado de sección
+   ========================================================================== */
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.section-head__text {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.section-head--center {
+  justify-content: center;
   text-align: center;
 }
 
-/* Animación global suave */
-.reveal {
-  animation: revealUp 0.7s ease both;
+.section-head--center .section-head__text {
+  justify-items: center;
 }
 
-@keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
+@media (max-width: 720px) {
+  .section-head {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   Imagen con carga suave
+   ========================================================================== */
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-surface-2);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Insignias
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge--sale {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+.badge--dark {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+/* ==========================================================================
+   Capas: fondo y modal (vista rápida, guía de tallas)
+   ========================================================================== */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(12, 12, 11, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s;
+}
+
+.backdrop--open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s var(--ease);
+}
+
+.modal {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  top: 50%;
+  width: min(980px, calc(100% - 48px));
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -47%) scale(0.98);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.5s var(--ease-out),
+    visibility 0s linear 0.5s;
+}
+
+.modal--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s var(--ease), transform 0.5s var(--ease-out);
+}
+
+.modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: var(--c-bg);
+}
+
+@media (max-width: 640px) {
+  .modal {
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transform: translateY(100%);
   }
 
+  .modal--open {
+    transform: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 200;
+  padding: 12px 16px;
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ==========================================================================
+   Animaciones
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+
+.page-enter,
+.swap-in {
+  animation: pageEnter 0.5s var(--ease-out) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

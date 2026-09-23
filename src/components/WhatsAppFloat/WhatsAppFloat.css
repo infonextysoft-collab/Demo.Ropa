@@ -1,0 +1,56 @@
+.wa-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wa-float__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--c-whatsapp);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(26, 141, 74, 0.35);
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.wa-float__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.wa-float__label {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.25s var(--ease), transform 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+.wa-float:hover .wa-float__icon {
+  background: var(--c-whatsapp-hover);
+}
+
+.wa-float:active .wa-float__icon {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) {
+  .wa-float:hover .wa-float__label,
+  .wa-float:focus-visible .wa-float__label {
+    opacity: 1;
+    transform: none;
+  }
+}

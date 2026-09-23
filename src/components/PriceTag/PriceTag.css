@@ -1,0 +1,34 @@
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.price strong {
+  font-weight: 650;
+}
+
+.price--sale strong {
+  color: var(--c-accent);
+}
+
+.price s {
+  color: var(--c-ink-2);
+  font-size: 0.8125rem;
+}
+
+.price--large {
+  align-items: center;
+  font-size: 1.5rem;
+}
+
+.price--large s {
+  font-size: 1rem;
+}
+
+.price--large .badge {
+  align-self: center;
+}

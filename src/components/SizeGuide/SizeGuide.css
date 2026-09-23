@@ -1,0 +1,61 @@
+.sizeguide {
+  width: min(720px, calc(100% - 48px));
+}
+
+.sizeguide__inner {
+  display: grid;
+  gap: 20px;
+  padding: clamp(28px, 5vw, 48px);
+}
+
+.sizeguide__inner .h2 {
+  padding-right: 40px;
+}
+
+.sizeguide__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size-table {
+  overflow-x: auto;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+}
+
+.size-table table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.size-table th,
+.size-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.size-table thead th {
+  background: var(--c-surface-2);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.size-table tbody tr:last-child th,
+.size-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.size-table tbody th {
+  font-weight: 700;
+}
+
+.size-table tbody tr:hover {
+  background: var(--c-surface);
+}

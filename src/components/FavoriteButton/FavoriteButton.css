@@ -1,0 +1,64 @@
+.fav {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #151614;
+  transition: transform 0.15s var(--ease);
+}
+
+.fav svg {
+  width: 22px;
+  height: 22px;
+  padding: 6px;
+  box-sizing: content-box;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  transition: fill 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.fav:active {
+  transform: scale(0.9);
+}
+
+.fav--active svg {
+  fill: var(--c-accent);
+  color: var(--c-accent);
+}
+
+:root[data-brand="volt"] .fav--active svg {
+  fill: #151614;
+  color: #151614;
+}
+
+.fav--labeled {
+  width: auto;
+  min-height: 50px;
+  display: inline-flex;
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-btn);
+  color: var(--c-ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.fav--labeled svg {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.fav--labeled.fav--active svg {
+  fill: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.fav--labeled:hover {
+  border-color: var(--c-ink);
+}

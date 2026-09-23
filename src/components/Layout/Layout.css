@@ -2,10 +2,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #f7f8fb;
 }
 
 .layout__main {
   flex: 1;
-  width: 100%;
 }
